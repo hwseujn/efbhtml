@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1042, initial-scale=1.0">
 <title>EHCSTUDIO A330 EFB</title>
+<!-- yo what 's up -->
 <style>
 
 * {
@@ -1869,6 +1870,333 @@ input[type="number"] {
     opacity: 0;               /* 0 = 원래 밝기 */
     pointer-events: none;     /* 클릭은 그대로 아래로 통과 */
 }
+/* =====================================
+   CHECKLIST
+===================================== */
+
+#page-checklist {
+    min-height: 0;
+}
+
+.cl-page {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Top bar: PREV / title / NEXT */
+.cl-header {
+    flex: 0 0 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.cl-nav-btn {
+    flex: 0 0 96px;
+    height: 34px;
+    border: 1px solid #3b4654;
+    border-radius: 3px;
+    background: #252d37;
+    color: #c7d0da;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.cl-nav-btn:hover {
+    background: #303a47;
+}
+
+.cl-nav-btn.next {
+    border-color: #438dc7;
+    background: #367db5;
+    color: #fff;
+}
+
+.cl-nav-btn.next:hover {
+    background: #438dc7;
+}
+
+.cl-nav-btn:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.cl-title-wrap {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.cl-title {
+    margin: 0;
+    color: #e7f3ff;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.1;
+}
+
+.cl-counter {
+    margin-top: 4px;
+    color: #7f8c9b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Checklist card */
+.cl-card {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--panel);
+}
+
+/* Two-column layout: left column fills first, then right column */
+.cl-items {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 14px;
+    align-content: start;
+}
+
+/* Checkable row: shrinks automatically so the list never needs scrolling */
+.cl-row {
+    flex: 0 1 40px;
+    min-height: 20px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+    border: 1px solid #303b48;
+    border-radius: 4px;
+    background: #12171e;
+    color: #dbe4ed;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+}
+/* Checkable row: shrinks automatically so the list never needs scrolling */
+.cl-row {
+    flex: 0 1 32px;
+    min-height: 20px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+    border: 1px solid #303b48;
+    border-radius: 4px;
+    background: #12171e;
+    color: #dbe4ed;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.cl-row:hover {
+    background: #1a222c;
+}
+
+.cl-box {
+    position: relative;
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #526170;
+    border-radius: 2px;
+}
+
+.cl-name {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+/* Dotted leader between the item name and its value */
+.cl-leader {
+    flex: 1 1 auto;
+    height: 0;
+    min-width: 10px;
+    border-bottom: 1px dotted #526170;
+    transform: translateY(5px);
+}
+
+.cl-value {
+    flex: 0 0 150px;
+    width: 150px;
+    color: #e7f3ff;
+    white-space: nowrap;
+}
+
+.cl-row.checked {
+    border-color: #315c49;
+    background: #192b25;
+    color: #82ddb1;
+}
+
+.cl-row.checked .cl-value {
+    color: #82ddb1;
+}
+
+.cl-row.checked .cl-box {
+    border-color: #58c995;
+    background: #58c995;
+}
+
+/* Check mark drawn with borders (no font glyph needed) */
+.cl-row.checked .cl-box::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid #0e1a14;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+/* Sub item (ECAM MEMO details) and note line: not checkable */
+.cl-sub {
+    flex: 0 1 20px;
+    min-height: 14px;
+    display: flex;
+    align-items: center;
+    padding-left: 46px;
+    color: #98a4b2;
+    font-size: 12px;
+    font-weight: 600;
+}
+/* Single column list: rows grow big, but shrink automatically to fit */
+.cl-items {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Column wrappers from the 2-column version are made invisible to layout */
+.cl-col {
+    display: contents;
+}
+
+.cl-row {
+    flex: 0 1 56px;
+    min-height: 22px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    border: 1px solid #303b48;
+    border-radius: 4px;
+    background: #12171e;
+    color: #dbe4ed;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.cl-box {
+    position: relative;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #526170;
+    border-radius: 2px;
+}
+
+.cl-row.checked .cl-box::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid #0e1a14;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Short dotted leader: grows only up to 70px */
+.cl-leader {
+    flex: 1 1 auto;
+    height: 0;
+    min-width: 10px;
+    border-bottom: 1px dotted #526170;
+    transform: translateY(5px);
+}
+.cl-sub {
+    flex: 0 1 30px;
+    min-height: 14px;
+    display: flex;
+    align-items: center;
+    padding-left: 44px;
+    color: #98a4b2;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cl-note {
+    flex: 0 1 30px;
+    min-height: 14px;
+    display: flex;
+    align-items: center;
+    padding-left: 14px;
+    color: #f0cb7a;
+    font-size: 14px;
+    font-weight: 700;
+    font-style: italic;
+}
+
+/* Bottom bar: progress + reset */
+.cl-footer {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.cl-progress {
+    color: #8c9aaa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+}
+
+.cl-progress.done {
+    color: #82ddb1;
+}
+
+.cl-reset {
+    height: 26px;
+    padding: 0 14px;
+    border: 1px solid #3b4654;
+    border-radius: 3px;
+    background: #252d37;
+    color: #c7d0da;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.cl-reset:hover {
+    background: #303a47;
+}
 </style>
 
 </head>
@@ -1918,6 +2246,10 @@ input[type="number"] {
             </button>
             <button class="nav-item" data-page="avitab">
                 <span class="nav-text">AVITAB</span>
+            </button>
+            <button class="nav-item"
+                    data-page="checklist" type="button">
+                <span class="nav-text">CHECKLIST</span>
             </button>
             <button class="nav-item"
                     data-page="settings" type="button">
@@ -2632,7 +2964,31 @@ input[type="number"] {
                     <p>No Avitab Found</p>
                 </div>
             </section>
+            <section class="page" id="page-checklist">
+                <div class="cl-page">
 
+                    <header class="cl-header">
+                        <button class="cl-nav-btn" id="cl-prev" type="button">‹ PREV</button>
+
+                        <div class="cl-title-wrap">
+                            <h1 class="cl-title" id="cl-title">BEFORE START</h1>
+                            <div class="cl-counter" id="cl-counter">1 / 8</div>
+                        </div>
+
+                        <button class="cl-nav-btn next" id="cl-next" type="button">NEXT ›</button>
+                    </header>
+
+                    <div class="cl-card">
+                        <div class="cl-items" id="cl-items"></div>
+
+                        <div class="cl-footer">
+                            <span class="cl-progress" id="cl-progress">CHECKED 0 / 0</span>
+                            <button class="cl-reset" id="cl-reset" type="button">RESET</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
 
         </div>
     </div>
@@ -2689,6 +3045,17 @@ input[type="number"] {
 /* MOUSEDOWN CLICK
    마우스 왼쪽 버튼을 누르는 순간 버튼 클릭으로 처리한다.
    (이후 버튼에서 손을 뗄 때 발생하는 원래 click은 무시) */
+function callXPlane(method, ...args) {
+    if (
+        typeof xplane !== 'undefined' &&
+        typeof xplane[method] === 'function'
+    ) {
+        return xplane[method](...args);
+    }
+
+    return undefined;
+}
+
 (() => {
     let suppressButton = null;
     let resetTimer = null;
@@ -2716,7 +3083,7 @@ input[type="number"] {
         event.stopImmediatePropagation();
         event.preventDefault();
         suppressButton = null;
-    }, true);
+    }, true); 
 
     /* 버튼 밖으로 드래그해서 뗀 경우 등, click이 안 오면 상태 초기화 */
     document.addEventListener('pointerup', () => {
@@ -2834,11 +3201,11 @@ navItems.forEach(button => {
         const pageName = button.dataset.page;
 
 		if (pageName === 'avitab') {
-	    	xplane.AvitabOpen();
-		}
-		else {
-        	xplane.AvitabClose();
-    	}
+            callXPlane('AvitabOpen');
+        }
+        else {
+            callXPlane('AvitabClose');
+        }
 
         navItems.forEach(item => item.classList.remove('active'));
         pages.forEach(page => page.classList.remove('active'));
@@ -3195,25 +3562,25 @@ groundDoors.forEach(button => {
         const door = button.dataset.door;
 
         if (door === "L1"){
-            xplane.DoorL1();
+            callXPlane('DoorL1');
         } else if (door === "L2"){
-            xplane.DoorL2();
+            callXPlane('DoorL2');
         } else if (door === "L3"){
-            xplane.DoorL3();
+            callXPlane('DoorL3');
         } else if (door === "L4"){
-            xplane.DoorL4();
+            callXPlane('DoorL4');
         } else if (door === "R1"){
-            xplane.DoorR1();
+            callXPlane('DoorR1');
         } else if (door === "R2"){
-            xplane.DoorR2();
+            callXPlane('DoorR2');
         } else if (door === "R3"){
-            xplane.DoorR3();
+            callXPlane('DoorR3');
         } else if (door === "R4"){
-            xplane.DoorR4();
+            callXPlane('DoorR4');
         } else if (door === "CARGO FRONT"){
-            xplane.FrontCargo();
+            callXPlane('FrontCargo');
         } else if (door === "CARGO BACK"){
-            xplane.RearCargo();
+            callXPlane('RearCargo');
         }
 
 
@@ -3231,19 +3598,19 @@ groundEquipment.forEach(button => {
 
         const equipment = button.dataset.equipment;
         if(equipment === "L1 STAIR"){
-            xplane.Stair1();
+            callXPlane('Stair1');
         } else if(equipment === "L2 STAIR"){
-            xplane.Stair2();
+            callXPlane('Stair2');
         } else if(equipment === "GPU"){
-            xplane.GPU();
+            callXPlane('GPU');
         } else if(equipment === "FRONT CARGO LOADER"){
-            xplane.Loader1();
+            callXPlane('Loader1');
         } else if(equipment === "FUEL TRUCK"){
-            xplane.FuelTruck();
+            callXPlane('FuelTruck');
         } else if(equipment === "BACK CARGO LOADER"){
-            xplane.Loader2();
+            callXPlane('Loader2');
         } else if(equipment === "CATERING"){
-            xplane.Catering();
+            callXPlane('Catering');
         }
     });
 });
@@ -3253,7 +3620,7 @@ chocksBtn.addEventListener('click', () => {
     chocksState.textContent = chocksBtn.classList.contains('active')
         ? 'ON'
         : 'OFF';
-    xplane.ChockToggle();
+    callXPlane('ChockToggle');
 });
 
 document.getElementById('closeAllDoors').addEventListener('click', () => {
@@ -3261,7 +3628,7 @@ document.getElementById('closeAllDoors').addEventListener('click', () => {
         button.classList.remove('active');
         
     });
-    xplane.CloseAllDoors();
+    callXPlane('CloseAllDoors');
 });
 
 document.getElementById('clearEquipments').addEventListener('click', () => {
@@ -3270,7 +3637,7 @@ document.getElementById('clearEquipments').addEventListener('click', () => {
         
         button.querySelector('small').textContent = 'OFF';
     });
-    xplane.ClearAllEquipments();
+    callXPlane('ClearAllEquipments');
 
     chocksBtn.classList.remove('active');
     chocksState.textContent = 'OFF';
@@ -3293,63 +3660,63 @@ document.querySelectorAll("#page-settings .toggle-group").forEach(group => {
             // HUD
             if (setting === "hud") {
                 if (value === "ON") {
-                    xplane.HudOn();
+                    callXPlane('HudOn');
                     }
                 else if (value === "OFF") {
-                    xplane.HudOff();
+                    callXPlane('HudOff');
                 }
             }
 
             if (setting === "isis"){
                 if (value === "ISIS") {
-                    xplane.StbyOff();
+                    callXPlane('StbyOff');
                 } else if (value === "STBY") {
-                    xplane.StbyOn();
+                    callXPlane('StbyOn');
                 }
             }
 
             if (setting === "ddmri"){
                 if (value === "ON") {
-                    xplane.DDRMIOn();
+                    callXPlane('DDRMIOn');
                 } else if ( value === "OFF") {
-                    xplane.DDRMIOff();
+                    callXPlane('DDRMIOff');
                 }
             }
             if (setting === "eis"){
                 if (value === "EIS1") {
-                    xplane.EISOn();
+                    callXPlane('EISOn');
                 } else if ( value === "EIS2") {
-                    xplane.EISOff();
+                    callXPlane('EISOff');
                 }
             }
             if (setting === "portable"){
                 if (value === "ON") {
-                    xplane.NodeviceOn();
+                    callXPlane('NodeviceOn');
                 } else if ( value === "OFF") {
-                    xplane.NodeviceOff();
+                    callXPlane('NodeviceOff');
                 }
             }
             if (setting === "altitude"){
                 if (value === "100 Abv") {
-                    xplane.AppminOn();
+                    callXPlane('AppminOn');
                 } else if ( value === "+100") {
-                    xplane.AppminOff();
+                    callXPlane('AppminOff');
                 }
             }
             if (setting === "engines"){
                 if (value === "RR") {
-                    xplane.EngineRR();
+                    callXPlane('EngineRR');
                 } else if ( value === "PW") {
-                    xplane.EnginePW();
+                    callXPlane('EnginePW');
                 } else if ( value === "GE") {
-                    xplane.EngineGE();
+                    callXPlane('EngineGE');
                 }
             }
             if (setting === "windowReflection"){
                 if (value === "1") {
-                    xplane.WinRefOn();
+                    callXPlane('WinRefOn');
                 } else if ( value === "0") {
-                    xplane.WinRefOff();
+                    callXPlane('WinRefOff');
                 }
             }
            
@@ -3362,7 +3729,7 @@ document.querySelectorAll("#page-settings .toggle-group").forEach(group => {
 document.getElementById('irsInstantAlignBtn')
     ?.addEventListener('click', () => {
         console.log("IRSINS")
-        xplane.IRSInstant();
+        callXPlane('IRSInstant');
         
     });
 /**
@@ -3599,7 +3966,7 @@ document.getElementById("startFuelingBtn")
             return;
         }
         setWbWarning("");
-        xplane.StartFueling(plannedFuel);
+        callXPlane('StartFueling', plannedFuel);
     });
 
 document.getElementById("startBoardingBtn")
@@ -3609,7 +3976,7 @@ document.getElementById("startBoardingBtn")
 
 
 
-      	xplane.StartBoarding(payload);
+      	callXPlane('StartBoarding', payload);
         
         console.log("Start Boarding requested");
         
@@ -4269,6 +4636,245 @@ document.getElementById("sb-load-btn")
 
     slider.addEventListener('input', applyBrightness);
     applyBrightness();
+})();
+/* CHECKLIST
+   One checklist per page, switched with PREV / NEXT buttons. */
+(() => {
+    // c(name, value) = checkable item, s(text) = sub item, n(text) = note line
+    const c = (name, value) => ({ name, value });
+    const s = text => ({ sub: text });
+    const n = text => ({ note: text });
+
+    const LISTS = [
+        {
+            title: 'BEFORE START',
+            items: [
+                c('COCKPIT PREP', 'COMPLETE (BOTH)'),
+                c('GEAR PINS AND COVERS', 'REMOVED'),
+                c('SIGNS', 'ON / AUTO'),
+                c('ADIRS', 'NAV'),
+                c('FUEL QUANTITY', '____ KG.LB'),
+                c('TO DATA', 'SET'),
+                c('BARO REF', '____ SET (BOTH)'),
+                c('WINDOWS / DOORS', 'CLOSED (BOTH)'),
+                c('BEACON', 'ON'),
+                c('THRUST LEVERS', 'IDLE'),
+                c('PARKING BRAKE', 'AS RQRD')
+            ]
+        },
+        {
+            title: 'AFTER START',
+            items: [
+                c('ANTI ICE', 'AS RQRD'),
+                c('ECAM STATUS', 'CHECKED'),
+                c('PITCH TRIM', '____ % SET'),
+                c('RUDDER TRIM', 'ZERO')
+            ]
+        },
+        {
+            title: 'BEFORE TAKEOFF',
+            items: [
+                c('FLT CONTROL', 'CHECKED (BOTH)'),
+                c('FLT INSTRUMENTS', 'CHECKED (BOTH)'),
+                c('BRIEFING', 'CONFIRMED'),
+                c('FLAPS SETTING', 'CONF ____ (BOTH)'),
+                c('V1, VR, V2 FLX TEMP', '____ CHECKED (BOTH)'),
+                c('TRANSPONDER (ATC)', 'SET'),
+                c('ECAM MEMO', 'TO NO BLUE'),
+                c('TAKEOFF RWY', '____ CONFIRMED (BOTH)'),
+                c('CABIN', 'ADVICE'),
+                c('ENG MODE SEL', 'AS RQRD'),
+                c('TCAS', 'TA / RA'),
+                c('PACKS', 'AS RQRD')
+            ]
+        },
+        {
+            title: 'AFTER TAKEOFF',
+            items: [
+                c('LANDING GEAR', 'UP'),
+                c('FLAPS', 'RETRACTED'),
+                c('PACKS', 'ON'),
+                c('BARO REF', 'STANDARD SET (BOTH)')
+            ]
+        },
+        {
+            title: 'APPROACH',
+            items: [
+                c('BRIEFING', 'CONFIRMED'),
+                c('ECAM STATUS', 'CHECKED'),
+                c('SEAT BELTS', 'ON'),
+                c('BARO REF', '____ SET (BOTH)'),
+                c('MINIMUM', 'SET (BOTH)'),
+                c('ENG MOD SEL', 'AS RQRD')
+            ]
+        },
+        {
+            title: 'LANDING',
+            split: 4,
+            items: [
+                c('A / THR', 'SPEED/OFF'),
+                c('GO-AROUND ALT', '____ SET'),
+                c('AUTOBRAKE', 'AS RQRD'),
+                c('ECAM MEMO', 'LDG NO BLUE'),
+                s('- L/G DOWN'),
+                s('- SIGNS ON'),
+                s('- CABIN READY'),
+                s('- SPLRS ARM'),
+                s('- FLAPS SET')
+            ]
+        },
+        {
+            title: 'PARKING',
+            items: [
+                c('APU BLEED', 'AS RQRD'),
+                c('ENGINES', 'OFF'),
+                c('SEAT BELTS', 'OFF'),
+                c('EXTERNAL LIGHTS', 'AS RQRD'),
+                c('FUEL PUMPS', 'OFF'),
+                c('PARK BRK and CHOCKS', 'AS RQRD'),
+                c('MOBILE PHONE', 'ON'),
+                c('TRANSPONDER', 'STBY 2000'),
+                c('RADAR / PWS', 'OFF'),
+                n('Consider HEAVY RAIN'),
+                c('EXTRACT', 'OVRD')
+            ]
+        },
+        {
+            title: 'SECURING THE AIRCRAFT',
+            items: [
+                c('ADIRS', 'OFF'),
+                c('OXYGEN', 'OFF'),
+                c('APU BLEED', 'OFF'),
+                c('EMER EXIT LT', 'OFF'),
+                c('NO SMOKING', 'OFF'),
+                c('APU AND BAT', 'OFF'),
+                n('Consider COLD WEATHER')
+            ]
+        }
+    ];
+
+    const titleEl    = document.getElementById('cl-title');
+    const counterEl  = document.getElementById('cl-counter');
+    const itemsEl    = document.getElementById('cl-items');
+    const progressEl = document.getElementById('cl-progress');
+    const prevBtn    = document.getElementById('cl-prev');
+    const nextBtn    = document.getElementById('cl-next');
+    const resetBtn   = document.getElementById('cl-reset');
+
+    if (!titleEl || !itemsEl) return;
+
+    let index = 0;
+
+    // Checked item indexes per checklist (kept while switching pages)
+    const checked = LISTS.map(() => new Set());
+
+    function updateProgress() {
+        const list = LISTS[index];
+        const total = list.items.filter(item => item.name !== undefined).length;
+        const done = checked[index].size;
+
+        progressEl.textContent = `CHECKED ${done} / ${total}`;
+        progressEl.classList.toggle('done', total > 0 && done === total);
+    }
+
+    function makeSpan(className, text) {
+        const span = document.createElement('span');
+        span.className = className;
+        span.textContent = text;
+        return span;
+    }
+
+        // Build one element (checkable row, sub item or note) for a list item
+    function buildItem(item, i) {
+        // Sub item
+        if (item.sub !== undefined) {
+            const div = document.createElement('div');
+            div.className = 'cl-sub';
+            div.textContent = item.sub;
+            return div;
+        }
+
+        // Note line
+        if (item.note !== undefined) {
+            const div = document.createElement('div');
+            div.className = 'cl-note';
+            div.textContent = item.note;
+            return div;
+        }
+
+        // Checkable row
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'cl-row' + (checked[index].has(i) ? ' checked' : '');
+
+        row.append(
+            makeSpan('cl-box', ''),
+            makeSpan('cl-name', item.name),
+            makeSpan('cl-leader', ''),
+            makeSpan('cl-value', item.value)
+        );
+
+        row.addEventListener('click', () => {
+            const set = checked[index];
+
+            if (set.has(i)) set.delete(i);
+            else set.add(i);
+
+            row.classList.toggle('checked', set.has(i));
+            updateProgress();
+        });
+
+        return row;
+    }
+
+    function render() {
+        const list = LISTS[index];
+
+        titleEl.textContent = list.title;
+        counterEl.textContent = `${index + 1} / ${LISTS.length}`;
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === LISTS.length - 1;
+
+        itemsEl.textContent = '';
+
+        // Items before "split" go to the left column, the rest to the right
+        const split = list.split ?? Math.ceil(list.items.length / 2);
+
+        const leftCol = document.createElement('div');
+        leftCol.className = 'cl-col';
+
+        const rightCol = document.createElement('div');
+        rightCol.className = 'cl-col';
+
+        list.items.forEach((item, i) => {
+            (i < split ? leftCol : rightCol).appendChild(buildItem(item, i));
+        });
+
+        itemsEl.append(leftCol, rightCol);
+        updateProgress();
+    }
+
+    prevBtn.addEventListener('click', () => {
+        if (index > 0) {
+            index--;
+            render();
+        }
+    });
+
+    nextBtn.addEventListener('click', () => {
+        if (index < LISTS.length - 1) {
+            index++;
+            render();
+        }
+    });
+
+    // Reset only the checklist that is currently shown
+    resetBtn.addEventListener('click', () => {
+        checked[index].clear();
+        render();
+    });
+
+    render();
 })();
 </script>
 
