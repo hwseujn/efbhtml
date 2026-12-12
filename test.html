@@ -3045,6 +3045,7 @@ input[type="number"] {
 /* MOUSEDOWN CLICK
    마우스 왼쪽 버튼을 누르는 순간 버튼 클릭으로 처리한다.
    (이후 버튼에서 손을 뗄 때 발생하는 원래 click은 무시) */
+
 function callXPlane(method, ...args) {
     if (
         typeof xplane !== 'undefined' &&
@@ -3056,6 +3057,7 @@ function callXPlane(method, ...args) {
     return undefined;
 }
 
+/*
 (() => {
     let suppressButton = null;
     let resetTimer = null;
@@ -3070,29 +3072,29 @@ function callXPlane(method, ...args) {
         suppressButton = button;
         clearTimeout(resetTimer);
 
-        /* 누르는 즉시 클릭 실행 */
+
         button.click();
     }, true);
 
-    /* 손을 뗄 때 따라오는 진짜 click은 차단 (중복 실행 방지) */
+
     document.addEventListener('click', event => {
         if (!event.isTrusted || !suppressButton) return;
         if (!(event.target instanceof Element)) return;
 
-        /* 눌렀던 버튼이 사라졌어도(드롭다운 항목 등) 대응하도록 타깃과 무관하게 차단 */
+
         event.stopImmediatePropagation();
         event.preventDefault();
         suppressButton = null;
     }, true); 
 
-    /* 버튼 밖으로 드래그해서 뗀 경우 등, click이 안 오면 상태 초기화 */
+
     document.addEventListener('pointerup', () => {
         clearTimeout(resetTimer);
         resetTimer = setTimeout(() => { suppressButton = null; }, 50);
     }, true);
 })();
 
-
+*/
 /* CUSTOM SELECT
    기본 <select>는 숨기고 값만 동기화한다. (기존 계산 코드는 select.value를 그대로 사용) */
 (() => {
