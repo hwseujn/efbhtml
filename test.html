@@ -833,6 +833,65 @@ h1 {
     margin-top: 15px;
 }
 
+.settings-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.toggle-btn.settings-menu-btn {
+    height: 52px;
+    font-size: 14px;
+}
+
+.settings-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings-panel[hidden] {
+    display: none;
+}
+
+#raasUnitRow.is-disabled {
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+
+#raasUnitRow .toggle-btn:disabled {
+    cursor: default;
+    pointer-events: none;
+}
+
+.settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.irs-align-btn {
+    height: 42px;
+    padding: 0 22px;
+    background: #1f8a4c;
+    border: 1px solid #38c172;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.irs-align-btn:hover {
+    background: #27a65c;
+}
+
+.irs-align-btn:active {
+    background: #176b3a;
+}
+
 .setting-row {
     min-height: 54px;
     display: grid;
@@ -2864,96 +2923,102 @@ input[type="number"] {
 
             <!-- SETTINGS -->
             <section class="page" id="page-settings">
-                <h1 class="page-title">SETTINGS</h1>
+                <div class="settings-header">
+                    <h1 class="page-title">SETTINGS</h1>
+                    <button type="button" id="irsInstantAlignBtn" class="irs-align-btn">IRS INSTANT ALIGN</button>
+                </div>
 
                 <div class="settings-container">
 
-                    <!-- HUD -->
-                    <div class="setting-row">
-                        <div class="setting-label">HUD</div>
-                        <div class="toggle-group" data-setting="hud">
-                            <button class="toggle-btn" data-value="ON">ON</button>
-                            <button class="toggle-btn active" data-value="OFF">OFF</button>
+                    <div class="settings-menu">
+                        <button type="button" class="toggle-btn settings-menu-btn" data-panel="settingsCockpit" aria-expanded="false">COCKPIT</button>
+                        <button type="button" class="toggle-btn settings-menu-btn" data-panel="settingsSystem" aria-expanded="false">SYSTEM</button>
+                    </div>
+
+                    <div class="settings-panel" id="settingsCockpit" hidden>
+                        <div class="setting-row">
+                            <div class="setting-label">HUD</div>
+                            <div class="toggle-group" data-setting="hud">
+                                <button type="button" class="toggle-btn" data-value="ON">ON</button>
+                                <button type="button" class="toggle-btn active" data-value="OFF">OFF</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-label">STBY INSTRUMENTS</div>
+                            <div class="toggle-group" data-setting="isis">
+                                <button type="button" class="toggle-btn active" data-value="ISIS">ISIS</button>
+                                <button type="button" class="toggle-btn" data-value="STBY">ANALOG</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-label">ELEC INST SYS</div>
+                            <div class="toggle-group" data-setting="eis">
+                                <button type="button" class="toggle-btn" data-value="EIS1">EIS1</button>
+                                <button type="button" class="toggle-btn active" data-value="EIS2">EIS2</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-label">DDRMI</div>
+                            <div class="toggle-group" data-setting="ddmri">
+                                <button type="button" class="toggle-btn" data-value="ON">ON</button>
+                                <button type="button" class="toggle-btn active" data-value="OFF">OFF</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-label">WINDOW REFLECTION</div>
+                            <div class="toggle-group" data-setting="windowReflection">
+                                <button type="button" class="toggle-btn active" data-value="1">ON</button>
+                                <button type="button" class="toggle-btn" data-value="0">OFF</button>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- ISIS / STBY -->
-                    <div class="setting-row">
-                        <div class="setting-label">STANBY INSTRUMENTS</div>
-                        <div class="toggle-group" data-setting="isis">
-                            <button class="toggle-btn active" data-value="ISIS">ISIS</button>
-                            <button class="toggle-btn" data-value="STBY">ANALOG</button>
+                    <div class="settings-panel" id="settingsSystem" hidden>
+                        <div class="setting-row">
+                            <div class="setting-label">ENGINE</div>
+                            <div class="toggle-group" data-setting="engines">
+                                <button type="button" class="toggle-btn active" data-value="RR">RR</button>
+                                <button type="button" class="toggle-btn" data-value="PW">PW</button>
+                                <button type="button" class="toggle-btn" data-value="GE">GE</button>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- DDMRI -->
-                    <div class="setting-row">
-                        <div class="setting-label">DDMRI</div>
-                        <div class="toggle-group" data-setting="ddmri">
-                            <button class="toggle-btn" data-value="ON">ON</button>
-                            <button class="toggle-btn active" data-value="OFF">OFF</button>
+                        <div class="setting-row">
+                            <div class="setting-label">NO PORTABLE DEVICE</div>
+                            <div class="toggle-group" data-setting="portable">
+                                <button type="button" class="toggle-btn" data-value="ON">ON</button>
+                                <button type="button" class="toggle-btn active" data-value="OFF">OFF</button>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- EIS -->
-                    <div class="setting-row">
-                        <div class="setting-label">SYSTEM</div>
-                        <div class="toggle-group" data-setting="eis">
-                            <button class="toggle-btn" data-value="EIS1">EIS1</button>
-                            <button class="toggle-btn active" data-value="EIS2">EIS2</button>
+                        <div class="setting-row">
+                            <div class="setting-label">CALLOUT</div>
+                            <div class="toggle-group" data-setting="altitude">
+                                <button type="button" class="toggle-btn active" data-value="100 Abv">100 Abv</button>
+                                <button type="button" class="toggle-btn" data-value="+100">+100</button>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- NO PORTABLE DEVICES SIGN -->
-                    <div class="setting-row">
-                        <div class="setting-label">NO PORTABLE DEVICES SIGN</div>
-                        <div class="toggle-group" data-setting="portable">
-                            <button class="toggle-btn" data-value="ON">ON</button>
-                            <button class="toggle-btn active" data-value="OFF">OFF</button>
+                        <div class="setting-row">
+                            <div class="setting-label">RAAS</div>
+                            <div class="toggle-group" data-setting="raas">
+                                <button type="button" class="toggle-btn active" data-value="ON">ON</button>
+                                <button type="button" class="toggle-btn" data-value="OFF">OFF</button>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- 100 Abv / +100 -->
-                    <div class="setting-row">
-                        <div class="setting-label">CALLOUTS</div>
-                        <div class="toggle-group" data-setting="altitude">
-                            <button class="toggle-btn active" data-value="100 Abv">100 Abv</button>
-                            <button class="toggle-btn" data-value="+100">+100</button>
+                        <div class="setting-row" id="raasUnitRow">
+                            <div class="setting-label">RAAS UNIT</div>
+                            <div class="toggle-group" data-setting="raasUnit">
+                                <button type="button" class="toggle-btn active" data-value="FEET">FEET</button>
+                                <button type="button" class="toggle-btn" data-value="METERS">METERS</button>
+                            </div>
                         </div>
                     </div>
-
-                    <!-- ENGINES -->
-                    <div class="setting-row">
-                        <div class="setting-label">ENGINES</div>
-                        <div class="toggle-group" data-setting="engines">
-                            <button class="toggle-btn active" data-value="RR">RR</button>
-                            <button class="toggle-btn" data-value="PW">PW</button>
-                            <button class="toggle-btn" data-value="GE">GE</button>
-                        </div>
-                    </div>
-                    
-                    <!-- WINDOW REFLECTION -->
-                    <div class="setting-row">
-                        <div class="setting-label">WINDOW REFLECTION</div>
-                        <div class="toggle-group" data-setting="windowReflection">
-                            <button class="toggle-btn active" data-value="1">ON</button>
-                            <button class="toggle-btn" data-value="0">OFF</button>
-                        </div>
-                    </div>
-
-                    <!-- IRS INSTANT ALIGN -->
-                    <div class="setting-row">
-                        <div class="setting-label">IRS</div>
-                        <div>
-                            <button
-                                type="button"
-                                id="irsInstantAlignBtn"
-                                class="wb-action-btn">
-                                IRS INSTANT ALIGN
-                            </button>
-                        </div>
-                    </div>
-
 
                 </div>
             </section>
@@ -3646,6 +3711,31 @@ document.getElementById('clearEquipments').addEventListener('click', () => {
 
 });
 
+// Settings 메뉴 (COCKPIT / SYSTEM)
+const settingsMenuBtns = document.querySelectorAll('.settings-menu-btn[data-panel]');
+
+settingsMenuBtns.forEach(button => {
+    button.addEventListener('click', () => {
+        settingsMenuBtns.forEach(btn => {
+            const open = btn === button;
+            btn.classList.toggle('active', open);
+            btn.setAttribute('aria-expanded', open);
+            document.getElementById(btn.dataset.panel).hidden = !open;
+        });
+    });
+});
+
+// RAAS 가 OFF 이면 RAAS UNIT 비활성화
+function updateRaasUnit() {
+    const on = document.querySelector('[data-setting="raas"] .active').dataset.value === 'ON';
+    const row = document.getElementById('raasUnitRow');
+
+    row.classList.toggle('is-disabled', !on);
+    row.querySelectorAll('.toggle-btn').forEach(btn => btn.disabled = !on);
+}
+
+updateRaasUnit();
+
 // Settings 토글
 document.querySelectorAll("#page-settings .toggle-group").forEach(group => {
     group.querySelectorAll(".toggle-btn").forEach(button => {
@@ -3712,6 +3802,21 @@ document.querySelectorAll("#page-settings .toggle-group").forEach(group => {
                     callXPlane('EnginePW');
                 } else if ( value === "GE") {
                     callXPlane('EngineGE');
+                }
+            }
+            if (setting === "raas"){
+                if (value === "ON") {
+                    callXPlane('RAASOn');
+                } else if (value === "OFF") {
+                    callXPlane('RAASOff');
+                }
+                updateRaasUnit();
+            }
+            if (setting === "raasUnit"){
+                if (value === "FEET") {
+                    callXPlane('RAASFeet');
+                } else if (value === "METERS") {
+                    callXPlane('RAASMeters');
                 }
             }
             if (setting === "windowReflection"){
@@ -4734,7 +4839,6 @@ document.getElementById("sb-load-btn")
                 c('EXTERNAL LIGHTS', 'AS RQRD'),
                 c('FUEL PUMPS', 'OFF'),
                 c('PARK BRK and CHOCKS', 'AS RQRD'),
-                c('MOBILE PHONE', 'ON'),
                 c('TRANSPONDER', 'STBY 2000'),
                 c('RADAR / PWS', 'OFF'),
                 n('Consider HEAVY RAIN'),
